@@ -1,17 +1,4 @@
 {
-  "2026-W38": {
-    "category": "Freie Tage",
-    "date_from": "2026-09-11",
-    "date_to": "2026-09-18",
-    "farbe_schiff": null,
-    "file": "38KW2026 4. Änderung.pdf",
-    "mtime": "2026-09-13 19:51",
-    "nachbar_links": "UTHLANDE",
-    "rang": "NWB*",
-    "revision": 4,
-    "sequence": 1,
-    "summary": "Freie Tage"
-  },
   "2026-W39": {
     "abfahrten_pro_tag": {
       "18.09.2026": "5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk",
