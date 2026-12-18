@@ -170,241 +170,241 @@ BEGIN:VEVENT
 UID:dienstplan-2026-W44-20261023@wdr-besatzungsliste
 DTSTAMP:20261009T153300Z
 LAST-MODIFIED:20261009T153300Z
-SEQUENCE:2
+SEQUENCE:3
 DTSTART;VALUE=DATE:20261023
 DTEND;VALUE=DATE:20261024
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk
+DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk\n\nBesatzung:\nNK Krauledat\, Norbert\nNEO Silberstein\, Thimo\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNW Bohn\, Hauke\nNWB* Moths\, Holger\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W44-20261024@wdr-besatzungsliste
 DTSTAMP:20261009T153300Z
 LAST-MODIFIED:20261009T153300Z
-SEQUENCE:2
+SEQUENCE:3
 DTSTART;VALUE=DATE:20261024
 DTEND;VALUE=DATE:20261025
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:35 Dagebüll-Wyk\n13:45 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n20:00 Dagebüll-Wyk\n20:55 Wyk-Wittdün
+DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:35 Dagebüll-Wyk\n13:45 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n20:00 Dagebüll-Wyk\n20:55 Wyk-Wittdün\n\nBesatzung:\nNK Krauledat\, Norbert\nNEO Silberstein\, Thimo\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNW Bohn\, Hauke\nNWB* Moths\, Holger\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W44-20261025@wdr-besatzungsliste
 DTSTAMP:20261009T153300Z
 LAST-MODIFIED:20261009T153300Z
-SEQUENCE:2
+SEQUENCE:3
 DTSTART;VALUE=DATE:20261025
 DTEND;VALUE=DATE:20261026
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n7:10 Wittdün-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk
+DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n7:10 Wittdün-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk\n\nBesatzung:\nNK Krauledat\, Norbert\nNEO Silberstein\, Thimo\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNW Bohn\, Hauke\nNWB* Moths\, Holger\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W44-20261026@wdr-besatzungsliste
 DTSTAMP:20261009T153300Z
 LAST-MODIFIED:20261009T153300Z
-SEQUENCE:2
+SEQUENCE:3
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk
+DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk\n\nBesatzung:\nNK Krauledat\, Norbert\nNEO Silberstein\, Thimo\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNW Bohn\, Hauke\nNWB* Moths\, Holger\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W44-20261027@wdr-besatzungsliste
 DTSTAMP:20261009T153300Z
 LAST-MODIFIED:20261009T153300Z
-SEQUENCE:2
+SEQUENCE:3
 DTSTART;VALUE=DATE:20261027
 DTEND;VALUE=DATE:20261028
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk
+DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk\n\nBesatzung:\nNK Krauledat\, Norbert\nNEO Silberstein\, Thimo\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNW Bohn\, Hauke\nNWB* Moths\, Holger\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W44-20261028@wdr-besatzungsliste
 DTSTAMP:20261009T153300Z
 LAST-MODIFIED:20261009T153300Z
-SEQUENCE:2
+SEQUENCE:3
 DTSTART;VALUE=DATE:20261028
 DTEND;VALUE=DATE:20261029
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk
+DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk\n\nBesatzung:\nNK Krauledat\, Norbert\nNEO Silberstein\, Thimo\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNW Bohn\, Hauke\nNWB* Moths\, Holger\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W44-20261029@wdr-besatzungsliste
 DTSTAMP:20261009T153300Z
 LAST-MODIFIED:20261009T153300Z
-SEQUENCE:2
+SEQUENCE:3
 DTSTART;VALUE=DATE:20261029
 DTEND;VALUE=DATE:20261030
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk
+DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk\n\nBesatzung:\nNK Krauledat\, Norbert\nNEO Silberstein\, Thimo\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNW Bohn\, Hauke\nNWB* Moths\, Holger\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W44-20261030@wdr-besatzungsliste
 DTSTAMP:20261009T153300Z
 LAST-MODIFIED:20261009T153300Z
-SEQUENCE:2
+SEQUENCE:3
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk
+DESCRIPTION:KW 44/2026\, Stand: 2026-10-09 15:33\, Datei: 44KW2026 1.Aenderung.pdf\n\nAbfahrten:\n5:00 Wyk-Dagebüll\n6:10 Dagebüll-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk (direkt)\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n19:00 Dagebüll-Wyk\n\nBesatzung:\nNK Krauledat\, Norbert\nNEO Silberstein\, Thimo\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNW Bohn\, Hauke\nNWB* Moths\, Holger\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W46-20261106@wdr-besatzungsliste
 DTSTAMP:20261105T060900Z
 LAST-MODIFIED:20261105T060900Z
-SEQUENCE:2
+SEQUENCE:4
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20261107
 SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
-DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n20:40 Wittdün-Wyk (vorl.)
+DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n20:40 Wittdün-Wyk (vorl.)\n\nBesatzung:\nNK Helms\, Leander\nNEO Donau\, Markus\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Matthiesen\, Stephan\nNW Spangenberg\, Jan Tim\nNWB* Moths\, Holger\nAz Döhmen\, Simon\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Schäfer\, Hagen\nTLM Kohn\, Marco\nGSM Petersen\, Dennis\nNWB Porath\, Ingo\nNWB Hansen\, Frithjof\nNWB* Benmerad\, Reda
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W46-20261107@wdr-besatzungsliste
 DTSTAMP:20261105T060900Z
 LAST-MODIFIED:20261105T060900Z
-SEQUENCE:2
+SEQUENCE:4
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261108
 SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
-DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün
+DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n\nBesatzung:\nNK Helms\, Leander\nNEO Donau\, Markus\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Matthiesen\, Stephan\nNW Spangenberg\, Jan Tim\nNWB* Moths\, Holger\nAz Döhmen\, Simon\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Schäfer\, Hagen\nTLM Kohn\, Marco\nGSM Petersen\, Dennis\nNWB Porath\, Ingo\nNWB Hansen\, Frithjof\nNWB* Benmerad\, Reda
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W46-20261108@wdr-besatzungsliste
 DTSTAMP:20261105T060900Z
 LAST-MODIFIED:20261105T060900Z
-SEQUENCE:2
+SEQUENCE:4
 DTSTART;VALUE=DATE:20261108
 DTEND;VALUE=DATE:20261109
 SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
-DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n7:10 Wittdün-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk
+DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n7:10 Wittdün-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n\nBesatzung:\nNK Helms\, Leander\nNEO Donau\, Markus\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Matthiesen\, Stephan\nNW Spangenberg\, Jan Tim\nNWB* Moths\, Holger\nAz Döhmen\, Simon\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Schäfer\, Hagen\nTLM Kohn\, Marco\nGSM Petersen\, Dennis\nNWB Porath\, Ingo\nNWB Hansen\, Frithjof\nNWB* Benmerad\, Reda
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W46-20261109@wdr-besatzungsliste
 DTSTAMP:20261105T060900Z
 LAST-MODIFIED:20261105T060900Z
-SEQUENCE:2
+SEQUENCE:4
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
-DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk
+DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n\nBesatzung:\nNK Helms\, Leander\nNEO Donau\, Markus\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Matthiesen\, Stephan\nNW Spangenberg\, Jan Tim\nNWB* Moths\, Holger\nAz Döhmen\, Simon\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Schäfer\, Hagen\nTLM Kohn\, Marco\nGSM Petersen\, Dennis\nNWB Porath\, Ingo\nNWB Hansen\, Frithjof\nNWB* Benmerad\, Reda
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W46-20261110@wdr-besatzungsliste
 DTSTAMP:20261105T060900Z
 LAST-MODIFIED:20261105T060900Z
-SEQUENCE:2
+SEQUENCE:4
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
-DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk
+DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n\nBesatzung:\nNK Helms\, Leander\nNEO Donau\, Markus\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Matthiesen\, Stephan\nNW Spangenberg\, Jan Tim\nNWB* Moths\, Holger\nAz Döhmen\, Simon\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Schäfer\, Hagen\nTLM Kohn\, Marco\nGSM Petersen\, Dennis\nNWB Porath\, Ingo\nNWB Hansen\, Frithjof\nNWB* Benmerad\, Reda
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W46-20261111@wdr-besatzungsliste
 DTSTAMP:20261105T060900Z
 LAST-MODIFIED:20261105T060900Z
-SEQUENCE:2
+SEQUENCE:4
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
-DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün
+DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n\nBesatzung:\nNK Helms\, Leander\nNEO Donau\, Markus\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Matthiesen\, Stephan\nNW Spangenberg\, Jan Tim\nNWB* Moths\, Holger\nAz Döhmen\, Simon\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Schäfer\, Hagen\nTLM Kohn\, Marco\nGSM Petersen\, Dennis\nNWB Porath\, Ingo\nNWB Hansen\, Frithjof\nNWB* Benmerad\, Reda
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W46-20261112@wdr-besatzungsliste
 DTSTAMP:20261105T060900Z
 LAST-MODIFIED:20261105T060900Z
-SEQUENCE:2
+SEQUENCE:4
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
-DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün
+DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n\nBesatzung:\nNK Helms\, Leander\nNEO Donau\, Markus\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Matthiesen\, Stephan\nNW Spangenberg\, Jan Tim\nNWB* Moths\, Holger\nAz Döhmen\, Simon\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Schäfer\, Hagen\nTLM Kohn\, Marco\nGSM Petersen\, Dennis\nNWB Porath\, Ingo\nNWB Hansen\, Frithjof\nNWB* Benmerad\, Reda
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W46-20261113@wdr-besatzungsliste
 DTSTAMP:20261105T060900Z
 LAST-MODIFIED:20261105T060900Z
-SEQUENCE:2
+SEQUENCE:4
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
-DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n20:40 Wittdün-Wyk (vorl.)
+DESCRIPTION:KW 46/2026\, Stand: 2026-11-05 06:09\, Datei: 46KW2026 1. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n20:40 Wittdün-Wyk (vorl.)\n\nBesatzung:\nNK Helms\, Leander\nNEO Donau\, Markus\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Matthiesen\, Stephan\nNW Spangenberg\, Jan Tim\nNWB* Moths\, Holger\nAz Döhmen\, Simon\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Schäfer\, Hagen\nTLM Kohn\, Marco\nGSM Petersen\, Dennis\nNWB Porath\, Ingo\nNWB Hansen\, Frithjof\nNWB* Benmerad\, Reda
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W48-20261120@wdr-besatzungsliste
 DTSTAMP:20261119T141100Z
 LAST-MODIFIED:20261119T141100Z
-SEQUENCE:4
+SEQUENCE:6
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n20:40 Wyk-Wittdün
+DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n20:40 Wyk-Wittdün\n\nBesatzung:\nNK Blank\, Marc\nNEO Roeloffs\, Jörg\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNWB Petersen\, Ralf\nNWB* Moths\, Holger\nAz Skora\, Josse ab 24.11.\n\nVorwoche (steigt aus):\nNK Sander\, Maximilian\nNEO Hacht\, Ole von\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Bersuch\, Sören\nNWB Woydack\, Ole\nNWB* Müller\, Jan\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W48-20261121@wdr-besatzungsliste
 DTSTAMP:20261119T141100Z
 LAST-MODIFIED:20261119T141100Z
-SEQUENCE:4
+SEQUENCE:6
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n7:10 Wittdün-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk
+DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n7:10 Wittdün-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n\nBesatzung:\nNK Blank\, Marc\nNEO Roeloffs\, Jörg\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNWB Petersen\, Ralf\nNWB* Moths\, Holger\nAz Skora\, Josse ab 24.11.\n\nVorwoche (steigt aus):\nNK Sander\, Maximilian\nNEO Hacht\, Ole von\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Bersuch\, Sören\nNWB Woydack\, Ole\nNWB* Müller\, Jan\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W48-20261122@wdr-besatzungsliste
 DTSTAMP:20261119T141100Z
 LAST-MODIFIED:20261119T141100Z
-SEQUENCE:4
+SEQUENCE:6
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün
+DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n\nBesatzung:\nNK Blank\, Marc\nNEO Roeloffs\, Jörg\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNWB Petersen\, Ralf\nNWB* Moths\, Holger\nAz Skora\, Josse ab 24.11.\n\nVorwoche (steigt aus):\nNK Sander\, Maximilian\nNEO Hacht\, Ole von\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Bersuch\, Sören\nNWB Woydack\, Ole\nNWB* Müller\, Jan\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W48-20261123@wdr-besatzungsliste
 DTSTAMP:20261119T141100Z
 LAST-MODIFIED:20261119T141100Z
-SEQUENCE:4
+SEQUENCE:6
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün
+DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n\nBesatzung:\nNK Blank\, Marc\nNEO Roeloffs\, Jörg\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNWB Petersen\, Ralf\nNWB* Moths\, Holger\nAz Skora\, Josse ab 24.11.\n\nVorwoche (steigt aus):\nNK Sander\, Maximilian\nNEO Hacht\, Ole von\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Bersuch\, Sören\nNWB Woydack\, Ole\nNWB* Müller\, Jan\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W48-20261124@wdr-besatzungsliste
 DTSTAMP:20261119T141100Z
 LAST-MODIFIED:20261119T141100Z
-SEQUENCE:4
+SEQUENCE:6
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün
+DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n\nBesatzung:\nNK Blank\, Marc\nNEO Roeloffs\, Jörg\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNWB Petersen\, Ralf\nNWB* Moths\, Holger\nAz Skora\, Josse ab 24.11.\n\nVorwoche (steigt aus):\nNK Sander\, Maximilian\nNEO Hacht\, Ole von\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Bersuch\, Sören\nNWB Woydack\, Ole\nNWB* Müller\, Jan\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W48-20261125@wdr-besatzungsliste
 DTSTAMP:20261119T141100Z
 LAST-MODIFIED:20261119T141100Z
-SEQUENCE:4
+SEQUENCE:6
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk
+DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n\nBesatzung:\nNK Blank\, Marc\nNEO Roeloffs\, Jörg\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNWB Petersen\, Ralf\nNWB* Moths\, Holger\nAz Skora\, Josse ab 24.11.\n\nVorwoche (steigt aus):\nNK Sander\, Maximilian\nNEO Hacht\, Ole von\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Bersuch\, Sören\nNWB Woydack\, Ole\nNWB* Müller\, Jan\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W48-20261126@wdr-besatzungsliste
 DTSTAMP:20261119T141100Z
 LAST-MODIFIED:20261119T141100Z
-SEQUENCE:4
+SEQUENCE:6
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk
+DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n\nBesatzung:\nNK Blank\, Marc\nNEO Roeloffs\, Jörg\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNWB Petersen\, Ralf\nNWB* Moths\, Holger\nAz Skora\, Josse ab 24.11.\n\nVorwoche (steigt aus):\nNK Sander\, Maximilian\nNEO Hacht\, Ole von\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Bersuch\, Sören\nNWB Woydack\, Ole\nNWB* Müller\, Jan\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W48-20261127@wdr-besatzungsliste
 DTSTAMP:20261119T141100Z
 LAST-MODIFIED:20261119T141100Z
-SEQUENCE:4
+SEQUENCE:6
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n20:40 Wyk-Wittdün
+DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n20:40 Wyk-Wittdün\n\nBesatzung:\nNK Blank\, Marc\nNEO Roeloffs\, Jörg\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNWB Petersen\, Ralf\nNWB* Moths\, Holger\nAz Skora\, Josse ab 24.11.\n\nVorwoche (steigt aus):\nNK Sander\, Maximilian\nNEO Hacht\, Ole von\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Bersuch\, Sören\nNWB Woydack\, Ole\nNWB* Müller\, Jan\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W50@wdr-besatzungsliste
@@ -418,72 +418,72 @@ DESCRIPTION:KW 50/2026\, Stand: 2026-12-07 05:42\, Datei: 50KW2026 3. Änderung.
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W52-20261218@wdr-besatzungsliste
-DTSTAMP:20261210T165300Z
-LAST-MODIFIED:20261210T165300Z
-SEQUENCE:4
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:7
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n20:40 Wyk-Wittdün
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nHW 7:31 / NW 1:38 / HW 20:09 / NW 14:19\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n20:40 Wyk-Wittdün\n\nBesatzung:\nNK Blank\, Marc\nNEO Kohn\, Otis\nTLM Trost\, Adrian\nGSM Peters\, Olaf\nNWB Bohn\, Hauke\nNWB Anders\, Frank\nNWB* Moths\, Holger\nAz Skora\, Josse\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Szönyi\, Daniel\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Spellien\, Henning\nNWB Woydack\, Ole\nNWB* Ben Saber\, Sami\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W52-20261219@wdr-besatzungsliste
-DTSTAMP:20261210T165300Z
-LAST-MODIFIED:20261210T165300Z
-SEQUENCE:4
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:7
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\n\nAbfahrten:\n7:10 Wittdün-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nHW 8:34 / NW 2:40 / HW 21:17 / NW 15:22\n7:10 Wittdün-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n\nBesatzung:\nNK Blank\, Marc\nNEO Kohn\, Otis\nTLM Trost\, Adrian\nGSM Peters\, Olaf\nNWB Bohn\, Hauke\nNWB Anders\, Frank\nNWB* Moths\, Holger\nAz Skora\, Josse\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Szönyi\, Daniel\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Spellien\, Henning\nNWB Woydack\, Ole\nNWB* Ben Saber\, Sami\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W52-20261220@wdr-besatzungsliste
-DTSTAMP:20261210T165300Z
-LAST-MODIFIED:20261210T165300Z
-SEQUENCE:4
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:7
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\n\nAbfahrten:\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nHW 9:45 / NW 3:50 / HW 22:26 / NW 16:32\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n\nBesatzung:\nNK Blank\, Marc\nNEO Kohn\, Otis\nTLM Trost\, Adrian\nGSM Peters\, Olaf\nNWB Bohn\, Hauke\nNWB Anders\, Frank\nNWB* Moths\, Holger\nAz Skora\, Josse\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Szönyi\, Daniel\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Spellien\, Henning\nNWB Woydack\, Ole\nNWB* Ben Saber\, Sami\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W52-20261221@wdr-besatzungsliste
-DTSTAMP:20261210T165300Z
-LAST-MODIFIED:20261210T165300Z
-SEQUENCE:4
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:7
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nHW 10:55 / NW 5:02 / HW 23:31 / NW 17:40\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n\nBesatzung:\nNK Blank\, Marc\nNEO Kohn\, Otis\nTLM Trost\, Adrian\nGSM Peters\, Olaf\nNWB Bohn\, Hauke\nNWB Anders\, Frank\nNWB* Moths\, Holger\nAz Skora\, Josse\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Szönyi\, Daniel\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Spellien\, Henning\nNWB Woydack\, Ole\nNWB* Ben Saber\, Sami\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W52-20261222@wdr-besatzungsliste
-DTSTAMP:20261210T165300Z
-LAST-MODIFIED:20261210T165300Z
-SEQUENCE:4
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:7
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nNW 6:12 / HW 12:01 / NW 18:46\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n\nBesatzung:\nNK Blank\, Marc\nNEO Kohn\, Otis\nTLM Trost\, Adrian\nGSM Peters\, Olaf\nNWB Bohn\, Hauke\nNWB Anders\, Frank\nNWB* Moths\, Holger\nAz Skora\, Josse\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Szönyi\, Daniel\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Spellien\, Henning\nNWB Woydack\, Ole\nNWB* Ben Saber\, Sami\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2026-W52-20261223@wdr-besatzungsliste
-DTSTAMP:20261210T165300Z
-LAST-MODIFIED:20261210T165300Z
-SEQUENCE:4
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:7
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\n\nAbfahrten:\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nHW 0:32 / NW 7:17 / HW 13:03 / NW 19:46\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n\nBesatzung:\nNK Blank\, Marc\nNEO Kohn\, Otis\nTLM Trost\, Adrian\nGSM Peters\, Olaf\nNWB Bohn\, Hauke\nNWB Anders\, Frank\nNWB* Moths\, Holger\nAz Skora\, Josse\n\nVorwoche (steigt aus):\nNK Heimann\, Mark\nNEO Szönyi\, Daniel\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Spellien\, Henning\nNWB Woydack\, Ole\nNWB* Ben Saber\, Sami\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2027-W01@wdr-besatzungsliste
 DTSTAMP:20261210T175200Z
 LAST-MODIFIED:20261210T175200Z
-SEQUENCE:4
+SEQUENCE:6
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20270109
 SUMMARY:Dienst auf UTHLANDE
-DESCRIPTION:KW 1/2027\, Stand: 2026-12-10 17:52\, Datei: 01KW2027 3. Änderung.pdf
+DESCRIPTION:KW 1/2027\, Stand: 2026-12-10 17:52\, Datei: 01KW2027 3. Änderung.pdf\n\nBesatzung:\nNK Blank\, Marc\nNEO Kohn\, Otis\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Wendt\, Katja\nNWB Anders\, Frank\nNWB* Moths\, Holger\nAz Skora\, Josse ab 04.01\n\nVorwoche (steigt aus):\nNK Krauledat\, Norbert\nNEO Szönyi\, Daniel\nTLM Adam\, Matthies\nGSM Romischke\, Willi\nNWB Woydack\, Ole\nNWB Spellien\, Henning\nNWB* Heidemann\, Marcel\nAz Skora\, Josse
 END:VEVENT
 END:VCALENDAR
