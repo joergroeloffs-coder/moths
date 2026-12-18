@@ -139,6 +139,24 @@ FAHRPLAN_ZEIT_RE = re.compile(r"^\d{1,2}:\d{2}$")
 FAHRPLAN_WOCHENTAG_DATUM_RE = re.compile(r"^([A-Za-zÄÖÜäöüß]+)(\d{2}\.\d{2}\.\d{4})$")
 
 
+def parse_tiden_zeile(texte):
+    """"["HW","3:04","NW","9:31","HW","15:15","NW","22:09"] ->
+    "HW 3:04 / NW 9:31 / HW 15:15 / NW 22:09". Einzelne Werte koennen in
+    der PDF fehlen (z.B. "NW" ohne folgende Uhrzeit) - werden dann
+    ausgelassen."""
+    teile = []
+    i = 0
+    while i < len(texte):
+        label = texte[i]
+        if label in ("HW", "NW"):
+            if i + 1 < len(texte) and FAHRPLAN_ZEIT_RE.match(texte[i + 1]):
+                teile.append(f"{label} {texte[i + 1]}")
+                i += 2
+                continue
+        i += 1
+    return " / ".join(teile)
+
+
 def norm(text):
     return "".join(c for c in (text or "").upper() if c.isalnum())
 
@@ -197,6 +215,25 @@ def hues_close(a, b, tolerance=HUE_TOLERANCE_DEGREES):
         return False
     diff = abs(a - b) % 360
     return min(diff, 360 - diff) <= tolerance
+
+
+def hue_distance(a, b):
+    diff = abs(a - b) % 360
+    return min(diff, 360 - diff)
+
+
+def aenderungshinweis_hue(words, rects):
+    """Farbton des Hinweiskastens oben rechts ("n. Änderung: TT.MM."), falls
+    auf der Seite vorhanden - gleicher Ockerton wie bei manchen Namen in
+    Freie-Tage/Urlaub-Bloecken (siehe farbe_fuer_namen)."""
+    for word in words:
+        if "nderung" in word["text"]:
+            cx = (word["x0"] + word["x1"]) / 2
+            cy = (word["top"] + word["bottom"]) / 2
+            hue = cell_hue(color_at(rects, cx, cy))
+            if hue is not None:
+                return hue
+    return None
 
 
 def load_state():
@@ -292,7 +329,7 @@ def fetch_fahrplan_index(session):
     entries = []
     for href, mtime in ROW_RE.findall(resp.text):
         name = safe_decode_href(href)
-        m = FAHRPLAN_FILE_RE.match(name)
+        m = re.search(r"^(\d{1,2})\D*KW", name, re.IGNORECASE) if name.lower().endswith(".pdf") else None
         if not m:
             continue
         entries.append((int(m.group(1)), mtime or "", href, name))
@@ -302,7 +339,7 @@ def fetch_fahrplan_index(session):
 def find_fahrplan_eintrag(entries, jahr, kw):
     """Der Eintrag mit passender KW, dessen Aenderungsdatum am naechsten am
     Montag der gesuchten Kalenderwoche liegt."""
-    kandidaten = [e for e in entries if e[0] == kw]
+    kandidaten = [e for e in entries if e[0] == kw and FAHRPLAN_FILE_RE.match(e[3])]
     if not kandidaten:
         return None
     ziel = date.fromisocalendar(jahr, kw, 1)
@@ -315,6 +352,65 @@ def find_fahrplan_eintrag(entries, jahr, kw):
         return abs(mtime_datum - ziel)
 
     return min(kandidaten, key=distanz)
+
+
+def fahrplan_tage(pdf):
+    """Geltungstage aus Kopfzeilen, auch bei komplett entfallenen Abfahrten."""
+    tage = set()
+    for page in pdf.pages:
+        for row in fahrplan_rows_from_words(page.extract_words()):
+            text = "".join(w["text"] for w in row)
+            if not re.search(r"KW\d{1,2}(?!\d)", text, re.IGNORECASE):
+                continue
+            m = re.search(r"\d{1,2}\.\d{1,2}\.\d{4}", text)
+            if m:
+                tage.add(datetime.strptime(m.group(), "%d.%m.%Y").strftime("%d.%m.%Y"))
+    return tage
+
+
+def lade_fahrplan_woche(session, entries, jahr, kw, cache):
+    """Neuere PDFs ersetzen nur die darin ausdruecklich genannten Tage.
+
+    Bei gleichem Uploadzeitpunkt wird ein engerer Tagesplan zuletzt angewandt.
+    Alte Jahrgaenge werden anhand des Uploadjahrs ausgeschlossen; die
+    Kopfzeilendaten werden ausserdem gegen die Dienstwoche geprueft.
+    """
+    montag = date.fromisocalendar(jahr, kw, 1)
+    kandidaten = []
+    for e in entries:
+        if e[0] != kw:
+            continue
+        if e[1]:
+            uploaded = datetime.strptime(e[1], "%Y-%m-%d %H:%M").date()
+            if abs((uploaded - montag).days) > 180:
+                continue
+        kandidaten.append(e)
+    dokumente = []
+    for e in kandidaten:
+        _, mtime, href, name = e
+        if href not in cache:
+            resp = session.get(f"{FAHRPLAN_BASE_URL}/{href}", timeout=30)
+            resp.raise_for_status()
+            if not resp.content.startswith(b"%PDF"):
+                raise ValueError(f"Fahrplan {name}: keine PDF-Datei")
+            with pdfplumber.open(BytesIO(resp.content)) as pdf:
+                tage = fahrplan_tage(pdf)
+                rows = parse_fahrplan_pdf(pdf)
+            if not tage:
+                raise ValueError(f"Fahrplan {name}: keine lesbaren Tageskopfzeilen")
+            cache[href] = (tage, rows)
+        tage, rows = cache[href]
+        tage = {t for t in tage if montag - timedelta(days=3) <= datetime.strptime(t, "%d.%m.%Y").date() <= montag + timedelta(days=7)}
+        if tage:
+            revision = re.search(r"(\d+)\.\s*(?:Dienstplan)?(?:Ä|Ae|A)nderung", name, re.IGNORECASE)
+            dokumente.append((mtime, int(revision.group(1)) if revision else 0, -len(tage), name, e, tage, rows))
+    pro_tag = {}
+    quellen = []
+    for _, _, _, _, e, tage, rows in sorted(dokumente):
+        for tag in tage:
+            pro_tag[tag] = [r for r in rows if r["datum"] == tag]
+        quellen.append(e)
+    return [r for rows in pro_tag.values() for r in rows], quellen
 
 
 def fahrplan_rows_from_words(words, toleranz=2.5):
@@ -347,25 +443,26 @@ def parse_fahrplan_pdf(pdf):
     Reihenfolge der Woerter in der Zeile (siehe fahrplan_spalte_fuer).
 
     Rueckgabe: Liste von Dicts mit kw, datum (DD.MM.YYYY), zeit (HH:MM),
-    schiff, route, direkt (bool), vorlaeufig (bool, aus Klammer-Notation).
+    schiff, route, direkt (bool), vorlaeufig (bool, aus Klammer-Notation),
+    tide (Hoch-/Niedrigwasser des Tages als Text, z.B. "HW 3:04 / NW 9:31 /
+    HW 15:15 / NW 22:09", oder None falls nicht gefunden).
     """
     ergebnisse = []
-    for page in pdf.pages:
+    for seite_nr, page in enumerate(pdf.pages):
         zeilen = fahrplan_rows_from_words(page.extract_words())
         kw = None
         datum = None
         spalten_x = None
+        tide = None
         for zeile in zeilen:
             texte = [w["text"] for w in zeile]
-            if texte[:1] == ["Dienstplan"]:
-                kw = texte[2] if len(texte) > 2 else None
-                # Wochentag+Datum stehen mal als ein zusammenhaengender
-                # Token ("Freitag31.07.2026"), mal auf mehrere Woerter
-                # verteilt - deshalb Suche im zusammengefuegten Rest der
-                # Zeile statt Annahme einer festen Tokenposition.
-                rest = "".join(texte[3:])
-                match = FAHRPLAN_WOCHENTAG_DATUM_RE.search(rest)
-                datum = match.group(2) if match else None
+            kopf = "".join(texte)
+            wochen_match = re.search(r"KW(\d{1,2})(?!\d)", kopf, re.IGNORECASE)
+            datums_match = re.search(r"(\d{1,2}\.\d{1,2}\.\d{4})", kopf)
+            if wochen_match and datums_match:
+                kw = wochen_match.group(1)
+                datum = datetime.strptime(datums_match.group(1), "%d.%m.%Y").strftime("%d.%m.%Y")
+                tide = None
                 spalten_x = None
                 continue
             # "Wittd" statt "Wittdün", um unempfindlich gegen abweichende
@@ -374,6 +471,7 @@ def parse_fahrplan_pdf(pdf):
                 spalten_x = [w["x0"] for w in zeile[:4]]
                 continue
             if texte and (texte[0] == "HW" or texte[0].startswith(("HW", "NW"))):
+                tide = parse_tiden_zeile(texte) or None
                 continue
             if not (spalten_x and kw and datum):
                 continue
@@ -401,7 +499,8 @@ def parse_fahrplan_pdf(pdf):
                     direkt = True
                     k += 1
                 if k < len(zeile) and zeile[k]["text"] in FAHRPLAN_SCHIFF_KUERZEL:
-                    schiff = FAHRPLAN_SCHIFF_KUERZEL[zeile[k]["text"]]
+                    schiff_wort = zeile[k]
+                    schiff = FAHRPLAN_SCHIFF_KUERZEL[schiff_wort["text"]]
                     spalte = fahrplan_spalte_fuer(zeit_x0, spalten_x)
                     ergebnisse.append({
                         "kw": kw,
@@ -411,6 +510,12 @@ def parse_fahrplan_pdf(pdf):
                         "route": FAHRPLAN_ROUTEN[spalte],
                         "direkt": direkt,
                         "vorlaeufig": vorlaeufig,
+                        "seite": seite_nr,
+                        "bbox": (
+                            wort["x0"], wort["top"],
+                            schiff_wort["x1"], schiff_wort["bottom"],
+                        ),
+                        "tide": tide,
                     })
                     k += 1
     return ergebnisse
@@ -438,6 +543,9 @@ def gruppiere_abfahrten_pro_tag(abfahrten, schiff):
     for tag_str, eintraege in pro_tag.items():
         eintraege.sort(key=sortierschluessel)
         zeilen = []
+        tide_text = eintraege[0].get("tide")
+        if tide_text:
+            zeilen.append(tide_text)
         for a in eintraege:
             zusaetze = []
             if a["direkt"]:
@@ -500,12 +608,22 @@ def headers_in_band(page, table, top, bottom, pairs):
     return found
 
 
-def farbe_fuer_namen(words, rects, ship_hue, xrange, row_bbox, fragment):
+def farbe_fuer_namen(words, rects, ship_hue, xrange, row_bbox, fragment, aenderung_hue=None):
     """Schiff, dessen Kopf-Farbton zur Fuellfarbe der Namenszelle passt, oder
     None. `ship_hue` ist eine {schiffsname: hue}-Zuordnung fuer die gesamte
     Seite - die Faerbung eines Namens kann sich auf ein Schiff in einem
     anderen Tabellenblock derselben Seite beziehen (z.B. Urlaubsspalte neben
-    Besatzungsliste)."""
+    Besatzungsliste).
+
+    `aenderung_hue` ist der Farbton des Hinweiskastens "n. Änderung: TT.MM."
+    (siehe aenderungshinweis_hue). Er liegt zufaellig nur rund 5 Grad neben
+    dem Farbton von Nordfriesland - innerhalb der normalen Toleranz. Ohne
+    Gegenpruefung wuerde deshalb jede Zeile, die lediglich als "in dieser
+    Fassung geaendert" markiert ist (unabhaengig vom Schiff), faelschlich
+    als Vorhersage "naechste Woche Nordfriesland" gelesen. Bei mehreren
+    Schiffsfarben innerhalb der Toleranz gewinnt die naechstliegende; sie
+    zaehlt nur, wenn sie dem Aenderungshinweis-Ton nicht mindestens ebenso
+    nahe ist."""
     if not xrange or not ship_hue:
         return None
     x0, x1 = xrange
@@ -524,23 +642,34 @@ def farbe_fuer_namen(words, rects, ship_hue, xrange, row_bbox, fragment):
             break
     if own_hue is None:
         return None
+    best_schiff, best_diff = None, None
     for schiff, hue in ship_hue.items():
         if hues_close(own_hue, hue):
-            return schiff
-    return None
+            diff = hue_distance(own_hue, hue)
+            if best_diff is None or diff < best_diff:
+                best_schiff, best_diff = schiff, diff
+    if best_schiff is None:
+        return None
+    if aenderung_hue is not None and hue_distance(own_hue, aenderung_hue) <= best_diff:
+        return None
+    return best_schiff
 
 
 def find_status_for_name(pdf, target_name_fragment):
     hits = []
+    # Kopfzeilen bleiben ueber Tabellen-/Seitengrenzen hinweg gueltig: manche
+    # Bloecke sind Fortsetzungen ohne eigene Kopfzeile - ohne das wuerden
+    # deren Zeilen (Spalte "UNBEKANNT") stillschweigend uebersprungen.
+    headers = {}
     for page in pdf.pages:
         rects = fill_rects(page)
         words = page.extract_words()
         ship_hue = {}
+        aenderung_hue = aenderungshinweis_hue(words, rects)
         row_bands = []
         for table in page.find_tables():
             rows = table.extract()
             pairs = column_pairs(table)
-            headers = {}
             for row, meta in zip(rows, table.rows):
                 ncols = len(row)
                 is_header = True
@@ -582,10 +711,58 @@ def find_status_for_name(pdf, target_name_fragment):
                     links = headers.get(i - 2) if i >= 2 else None
                     farbe = farbe_fuer_namen(
                         words, rects, ship_hue, pairs.get(i), meta.bbox,
-                        target_name_fragment,
+                        target_name_fragment, aenderung_hue,
                     )
                     hits.append((category, rank_cell, name_cell, links, farbe))
     return hits
+
+
+def find_crew_for_kategorie(pdf, kategorie):
+    """Alle Besatzungsmitglieder (Rang, Name) der Spalte, deren Kopfzeile
+    zu `kategorie` passt (z.B. das eigene Schiff) - unabhaengig vom
+    gesuchten Namen. Nur fuer diese Koch-Kopie eingebaut: der Koch soll
+    sehen, wer in seiner Dienstwoche auf demselben Schiff faehrt, um
+    Allergien/Vorlieben zu beruecksichtigen (nicht Teil des Original-
+    Dienstplans)."""
+    ziel_norm = norm(kategorie)
+    besatzung = []
+    # Kopfzeilen bleiben ueber Tabellen-/Seitengrenzen hinweg gueltig, siehe
+    # find_status_for_name().
+    headers = {}
+    for page in pdf.pages:
+        for table in page.find_tables():
+            rows = table.extract()
+            pairs = column_pairs(table)
+            for row, meta in zip(rows, table.rows):
+                ncols = len(row)
+                is_header = True
+                any_text = False
+                for i in range(0, ncols, 2):
+                    even = (row[i] or "").strip()
+                    odd = row[i + 1].strip() if i + 1 < ncols and row[i + 1] else ""
+                    if even:
+                        any_text = True
+                        if odd or even.upper() in KNOWN_RANKS:
+                            is_header = False
+                if not any_text:
+                    continue
+                if is_header:
+                    headers = headers_in_band(
+                        page, table, meta.bbox[1], meta.bbox[3], pairs
+                    )
+                    continue
+                for i in range(0, ncols, 2):
+                    if norm(headers.get(i, "")) != ziel_norm:
+                        continue
+                    rang = (row[i] or "").strip()
+                    name = row[i + 1].strip() if i + 1 < ncols and row[i + 1] else ""
+                    if name:
+                        besatzung.append((rang, name))
+    return besatzung
+
+
+def format_besatzung_text(besatzung):
+    return "\n".join(f"{rang} {name}".strip() for rang, name in besatzung)
 
 
 def ics_escape(text):
@@ -614,12 +791,18 @@ def build_vevent(iso_year, iso_week, entry):
     dtstart = d_from.strftime("%Y%m%d")
     dtend = (d_to + timedelta(days=1)).strftime("%Y%m%d")
     uid = f"dienstplan-{iso_year}-W{iso_week:02d}@wdr-besatzungsliste"
-    stamp = ics_stamp(entry.get("mtime"))
+    stamp = ics_stamp(max(entry.get("mtime") or "", entry.get("fahrplan_mtime") or ""))
     stand = entry.get("mtime") or "unbekannt"
     beschreibung = (
         f"KW {iso_week}/{iso_year}\\, Stand: {ics_escape(stand)}\\, "
         f"Datei: {ics_escape(entry.get('file', '?'))}"
     )
+    besatzung_text = entry.get("besatzung_text")
+    if besatzung_text:
+        beschreibung += "\\n\\nBesatzung:\\n" + ics_escape(besatzung_text)
+    vorgaenger_text = entry.get("vorgaenger_text")
+    if vorgaenger_text:
+        beschreibung += "\\n\\nVorwoche (steigt aus):\\n" + ics_escape(vorgaenger_text)
     return (
         "BEGIN:VEVENT\r\n"
         f"UID:{uid}\r\n"
@@ -647,7 +830,7 @@ def build_tages_vevents(iso_year, iso_week, entry):
     letzten Kalendertag noch einzuschliessen."""
     d_from = date.fromisoformat(entry["date_from"])
     d_to = date.fromisoformat(entry["date_to"])
-    stamp = ics_stamp(entry.get("mtime"))
+    stamp = ics_stamp(max(entry.get("mtime") or "", entry.get("fahrplan_mtime") or ""))
     stand = entry.get("mtime") or "unbekannt"
     pro_tag = entry.get("abfahrten_pro_tag") or {}
     events = []
@@ -661,9 +844,19 @@ def build_tages_vevents(iso_year, iso_week, entry):
             f"KW {iso_week}/{iso_year}\\, Stand: {ics_escape(stand)}\\, "
             f"Datei: {ics_escape(entry.get('file', '?'))}"
         )
+        if entry.get("fahrplan_dateien"):
+            beschreibung += "\\nFahrplan: " + ics_escape(entry["fahrplan_dateien"])
         tages_abfahrten = pro_tag.get(tag.strftime("%d.%m.%Y"))
         if tages_abfahrten:
             beschreibung += "\\n\\nAbfahrten:\\n" + ics_escape(tages_abfahrten)
+        besatzung_text = entry.get("besatzung_text")
+        if besatzung_text:
+            beschreibung += "\\n\\nBesatzung:\\n" + ics_escape(besatzung_text)
+        vorgaenger_text = entry.get("vorgaenger_text")
+        if vorgaenger_text:
+            beschreibung += (
+                "\\n\\nVorwoche (steigt aus):\\n" + ics_escape(vorgaenger_text)
+            )
         events.append(
             "BEGIN:VEVENT\r\n"
             f"UID:{uid}\r\n"
@@ -691,12 +884,23 @@ def next_week_key(key):
     return f"{y}-W{w:02d}"
 
 
+def prev_week_key(key):
+    """'2026-W39' -> '2026-W38', ueber den Jahreswechsel hinweg."""
+    year, week = key.split("-W")
+    try:
+        monday = date.fromisocalendar(int(year), int(week), 1) - timedelta(days=7)
+    except ValueError:
+        return None
+    y, w, _ = monday.isocalendar()
+    return f"{y}-W{w:02d}"
+
+
 def build_prognose_vevent(key, entry, schiff, grund):
     d_from = date.fromisoformat(entry["date_to"])
     d_to = d_from + timedelta(days=7)
     folge = next_week_key(key)
     uid = f"prognose-{folge}@wdr-besatzungsliste"
-    stamp = ics_stamp(entry.get("mtime"))
+    stamp = ics_stamp(max(entry.get("mtime") or "", entry.get("fahrplan_mtime") or ""))
     quelle = key.replace("-W", "/KW ")
     if grund == "farbe":
         hinweis = (
@@ -724,14 +928,32 @@ def build_prognose_vevent(key, entry, schiff, grund):
     )
 
 
-def build_prognose_frei_vevent(key, entry):
+def build_prognose_frei_vevent(key, entry, grund="abgeloest"):
     d_from = date.fromisoformat(entry["date_to"])
     d_to = d_from + timedelta(days=7)
     folge = next_week_key(key)
     uid = f"prognose-frei-{folge}@wdr-besatzungsliste"
-    stamp = ics_stamp(entry.get("mtime"))
+    stamp = ics_stamp(max(entry.get("mtime") or "", entry.get("fahrplan_mtime") or ""))
     quelle = key.replace("-W", "/KW ")
     kategorie = entry.get("category", "") or "?"
+    if grund == "frei_fortsetzung":
+        return (
+            "BEGIN:VEVENT\r\n"
+            f"UID:{uid}\r\n"
+            f"DTSTAMP:{stamp}\r\n"
+            f"LAST-MODIFIED:{stamp}\r\n"
+            f"SEQUENCE:{entry.get('sequence', 0)}\r\n"
+            f"DTSTART;VALUE=DATE:{d_from.strftime('%Y%m%d')}\r\n"
+            f"DTEND;VALUE=DATE:{(d_to + timedelta(days=1)).strftime('%Y%m%d')}\r\n"
+            f"SUMMARY:{ics_escape('Voraussichtlich frei')}\r\n"
+            "STATUS:TENTATIVE\r\n"
+            "TRANSP:TRANSPARENT\r\n"
+            f"DESCRIPTION:Unbestaetigte Vermutung. In {ics_escape(quelle)} "
+            "bereits Freie Tage ohne Schiffsbezug (eigene Spalte, nicht "
+            "neben einem Schiff) - erfahrungsgemaess auch die Folgewoche "
+            "frei.\r\n"
+            "END:VEVENT\r\n"
+        )
     return (
         "BEGIN:VEVENT\r\n"
         f"UID:{uid}\r\n"
@@ -779,10 +1001,16 @@ def build_prognosen(state):
             continue
 
         links = entry.get("nachbar_links")
-        if not ist_schiff(links or ""):
+        if ist_schiff(links or ""):
+            schiff = SCHIFFE_NORM[norm(links)]
+            events.append(build_prognose_vevent(key, entry, schiff, "nachbar"))
             continue
-        schiff = SCHIFFE_NORM[norm(links)]
-        events.append(build_prognose_vevent(key, entry, schiff, "nachbar"))
+
+        # Eigene Spalte "Freie Tage" ohne Schiffsbezug links daneben (der
+        # Sammelblock unten auf dem Plan, z.B. neben "Urlaub") -
+        # erfahrungsgemaess ist dann auch die Folgewoche frei.
+        if "FREIE TAGE" in kategorie.upper():
+            events.append(build_prognose_frei_vevent(key, entry, "frei_fortsetzung"))
     return events
 
 
@@ -890,6 +1118,26 @@ def main():
         with pdfplumber.open(BytesIO(resp.content)) as pdf:
             d_from, d_to = parse_date_range(pdf)
             hits = find_status_for_name(pdf, TARGET_NAME)
+            besatzung_text = None
+            if hits and ist_schiff(hits[0][0]):
+                besatzung = find_crew_for_kategorie(pdf, hits[0][0])
+                besatzung_text = format_besatzung_text(besatzung)
+
+        vorgaenger_text = None
+        if hits and ist_schiff(hits[0][0]):
+            # Wer war die Woche zuvor auf demselben Schiff an Bord (und
+            # steigt jetzt aus) - eigene Besatzungsliste der Vorwoche.
+            vorwoche = prev_week_key(key)
+            vorwoche_gefunden = index.get(
+                tuple(int(p) for p in vorwoche.split("-W"))
+            ) if vorwoche else None
+            if vorwoche_gefunden:
+                _, vw_href, _, _ = vorwoche_gefunden
+                vw_resp = session.get(f"{BASE_URL}/{vw_href}", timeout=30)
+                if vw_resp.status_code == 200 and vw_resp.content[:4] == b"%PDF":
+                    with pdfplumber.open(BytesIO(vw_resp.content)) as vw_pdf:
+                        vorgaenger = find_crew_for_kategorie(vw_pdf, hits[0][0])
+                        vorgaenger_text = format_besatzung_text(vorgaenger)
 
         if not hits:
             print(
@@ -918,6 +1166,8 @@ def main():
             "nachbar_links": links,
             "farbe_schiff": farbe,
             "rang": rank,
+            "besatzung_text": besatzung_text,
+            "vorgaenger_text": vorgaenger_text,
             "sequence": (prev.get("sequence", 0) + 1) if prev else 0,
         }
         state[key] = entry
@@ -927,6 +1177,61 @@ def main():
             f"KW {iso_week}/{iso_year}: {entry['summary']} "
             f"({rev_text}, Stand {mtime or 'unbekannt'})"
         )
+
+    # Backfill: bestehende Dienstwochen, die noch keine eigene Besatzung
+    # haben (z.B. weil sie vor Einfuehrung dieses Felds erfasst wurden),
+    # ohne dass sich an der Woche selbst etwas geaendert haben muss.
+    for key, entry in state.items():
+        if not ist_schiff(entry.get("category", "") or ""):
+            continue
+        if entry.get("besatzung_text"):
+            continue
+        eigene_woche = index.get(
+            tuple(int(p) for p in key.split("-W"))
+        )
+        if not eigene_woche:
+            continue
+        _, eigene_href, _, _ = eigene_woche
+        eigene_resp = session.get(f"{BASE_URL}/{eigene_href}", timeout=30)
+        if eigene_resp.status_code != 200 or eigene_resp.content[:4] != b"%PDF":
+            continue
+        with pdfplumber.open(BytesIO(eigene_resp.content)) as eigene_pdf:
+            besatzung = find_crew_for_kategorie(eigene_pdf, entry["category"])
+        besatzung_text = format_besatzung_text(besatzung)
+        if besatzung_text:
+            entry["besatzung_text"] = besatzung_text
+            # SEQUENCE erhoehen, sonst erkennen Kalender-Apps (Google/Apple/
+            # Outlook) die inhaltliche Aenderung nicht und zeigen sie nie an.
+            entry["sequence"] = entry.get("sequence", 0) + 1
+            changed = True
+            print(f"KW {key}: eigene Besatzung nachgetragen (Backfill)")
+
+    # Backfill: bestehende Dienstwochen, die noch keine Vorwoche-Besatzung
+    # haben (z.B. weil sie vor Einfuehrung dieses Felds erfasst wurden),
+    # ohne Neu-Download der eigenen Besatzungsliste nachtragen.
+    for key, entry in state.items():
+        if not ist_schiff(entry.get("category", "") or ""):
+            continue
+        if entry.get("vorgaenger_text"):
+            continue
+        vorwoche = prev_week_key(key)
+        vorwoche_gefunden = index.get(
+            tuple(int(p) for p in vorwoche.split("-W"))
+        ) if vorwoche else None
+        if not vorwoche_gefunden:
+            continue
+        _, vw_href, _, _ = vorwoche_gefunden
+        vw_resp = session.get(f"{BASE_URL}/{vw_href}", timeout=30)
+        if vw_resp.status_code != 200 or vw_resp.content[:4] != b"%PDF":
+            continue
+        with pdfplumber.open(BytesIO(vw_resp.content)) as vw_pdf:
+            vorgaenger = find_crew_for_kategorie(vw_pdf, entry["category"])
+        vorgaenger_text = format_besatzung_text(vorgaenger)
+        if vorgaenger_text:
+            entry["vorgaenger_text"] = vorgaenger_text
+            entry["sequence"] = entry.get("sequence", 0) + 1
+            changed = True
+            print(f"KW {key}: Vorwoche-Besatzung nachgetragen (Backfill)")
 
     prune_state(state, PRUNE_WEEKS)
 
@@ -942,25 +1247,19 @@ def main():
         print(f"\nFahrplan-Verzeichnislisting: {len(fahrplan_index)} Dateien gefunden")
         fahrplan_cache = {}
         for iso_year, iso_week, entry in dienst_wochen:
-            gefunden = find_fahrplan_eintrag(fahrplan_index, iso_year, iso_week)
-            if not gefunden:
+            abfahrten, quellen = lade_fahrplan_woche(
+                session, fahrplan_index, iso_year, iso_week, fahrplan_cache
+            )
+            if not quellen:
                 print(f"  KW {iso_week}/{iso_year}: kein Fahrplan gefunden")
-                entry.pop("abfahrten_pro_tag", None)
                 continue
-            _, mtime, href, filename = gefunden
-            if filename not in fahrplan_cache:
-                resp = session.get(f"{FAHRPLAN_BASE_URL}/{href}", timeout=30)
-                if resp.status_code != 200 or resp.content[:4] != b"%PDF":
-                    print(
-                        f"  Warnung: Fahrplan {filename} -> "
-                        f"HTTP {resp.status_code}, uebersprungen"
-                    )
-                    continue
-                with pdfplumber.open(BytesIO(resp.content)) as pdf:
-                    fahrplan_cache[filename] = parse_fahrplan_pdf(pdf)
-            abfahrten = fahrplan_cache[filename]
+            filename = ", ".join(q[3] for q in quellen)
             pro_tag = gruppiere_abfahrten_pro_tag(abfahrten, entry["category"])
+            if pro_tag != entry.get("abfahrten_pro_tag"):
+                entry["sequence"] = entry.get("sequence", 0) + 1
             entry["abfahrten_pro_tag"] = pro_tag
+            entry["fahrplan_mtime"] = max(q[1] for q in quellen)
+            entry["fahrplan_dateien"] = filename
             anzahl = sum(text.count("\n") + 1 for text in pro_tag.values())
             if not abfahrten:
                 print(
