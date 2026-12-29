@@ -230,17 +230,29 @@
     "vorgaenger_text": null
   },
   "2027-W01": {
+    "abfahrten_pro_tag": {
+      "01.01.2027": "HW 8:02 / NW 2:10 / HW 20:39 / NW 14:54\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n14:05 Dagebüll-Wyk (vorl.)\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün",
+      "02.01.2027": "HW 9:02 / NW 3:06 / HW 21:39 / NW 15:51\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n20:00 Wyk-Dagebüll\n21:00 Dagebüll-Wyk (vorl.)",
+      "03.01.2027": "HW 10:10 / NW 4:12 / HW 22:46 / NW 16:55\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün",
+      "04.01.2027": "HW 11:19 / NW 5:23 / HW 23:51 / NW 17:59\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün",
+      "05.01.2027": "NW 6:29 / HW 12:20 / NW 18:57\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün",
+      "06.01.2027": "HW 0:46 / NW 7:27 / HW 13:14 / NW 19:47\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk",
+      "07.01.2027": "HW 1:34 / NW 8:16 / HW 14:00 / NW 20:30\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk",
+      "08.01.2027": "HW 2:15 / NW 8:58 / HW 14:39 / NW 21:07\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n20:40 Wyk-Wittdün"
+    },
     "besatzung_text": "NK Blank, Marc\nNEO Kohn, Otis\nTLM Isermann, Tobias\nGSM Peters, Olaf\nNWB Wendt, Katja\nNWB Anders, Frank\nNWB* Moths, Holger\nAz Skora, Josse ab 04.01",
     "category": "UTHLANDE",
     "date_from": "2026-12-30",
     "date_to": "2027-01-08",
+    "fahrplan_dateien": "1. KW FAL Neujahr.pdf",
+    "fahrplan_mtime": "2026-12-29 07:41",
     "farbe_schiff": null,
     "file": "01KW2027 4. Änderung.pdf",
     "mtime": "2026-12-21 18:27",
     "nachbar_links": null,
     "rang": "NWB*",
     "revision": 4,
-    "sequence": 7,
+    "sequence": 8,
     "summary": "Dienst auf UTHLANDE",
     "vorgaenger_text": "NK Krauledat, Norbert\nNEO Szönyi, Daniel\nTLM Adam, Matthies\nGSM Romischke, Willi\nNWB Woydack, Ole\nNWB Spellien, Henning\nNWB* Heidemann, Marcel\nAz Skora, Josse"
   },
